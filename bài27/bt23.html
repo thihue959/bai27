@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 23 - Game kiểm tra tốc độ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .info-panel {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            background: #ffffff;
+            padding: 12px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .info-panel span {
+            color: #e11d48;
+            font-size: 22px;
+        }
+
+        #start-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #2563eb;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #start-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        #start-btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Khu vực chơi 600px x 400px */
+        #arena {
+            width: 600px;
+            height: 400px;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 4px solid #0f172a;
+            border-radius: 12px;
+            position: relative; /* Bắt buộc để mục tiêu định vị tuyệt đối bên trong */
+            overflow: hidden;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            user-select: none;
+        }
+
+        /* Mục tiêu hình tròn */
+        #target {
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle at 30% 30%, #ff5f6d, #ffc371);
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            position: absolute; /* Định vị tuyệt đối trong #arena */
+            cursor: pointer;
+            display: none; /* Ẩn khi chưa bắt đầu */
+            box-shadow: 0 0 12px rgba(255, 95, 109, 0.8);
+            transition: transform 0.05s;
+        }
+
+        #target:active {
+            transform: scale(0.9);
+        }
+
+        #result-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.85);
+padding: 20px 30px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Game Kiểm Tra Tốc Độ Phản Xạ</h1>
+
+    <div class="info-panel">
+        <div>Điểm số: <span id="score">0</span></div>
+        <div>Thời gian: <span id="time">30</span>s</div>
+        <button id="start-btn">Bắt đầu trò chơi</button>
+    </div>
+
+    <div id="arena">
+        <div id="target"></div>
+        <div id="result-message"></div>
+    </div>
+
+    <script>
+        const arena = document.getElementById('arena');
+        const target = document.getElementById('target');
+        const scoreDisplay = document.getElementById('score');
+        const timeDisplay = document.getElementById('time');
+        const startBtn = document.getElementById('start-btn');
+        const resultMessage = document.getElementById('result-message');
+
+        let score = 0;
+        let timeLeft = 30;
+        let isPlaying = false;
+        let countdownTimer = null;
+        let moveTimer = null;
+
+        // Hàm tạo vị trí ngẫu nhiên cho mục tiêu bên trong #arena
+        function moveTarget() {
+            const arenaWidth = arena.clientWidth;   // 600
+            const arenaHeight = arena.clientHeight; // 400
+            const targetSize = target.offsetWidth;  // 45
+
+            // Tính tọa độ tối đa để hình tròn không bị tràn ra ngoài viền
+            const maxLeft = arenaWidth - targetSize;
+            const maxTop = arenaHeight - targetSize;
+
+            const randomLeft = Math.floor(Math.random() * maxLeft);
+            const randomTop = Math.floor(Math.random() * maxTop);
+
+            target.style.left = randomLeft + 'px';
+            target.style.top = randomTop + 'px';
+        }
+
+        // Hàm thiết lập lại chu kỳ tự nhảy mỗi 1 giây
+        function resetAutoMove() {
+            clearInterval(moveTimer);
+            moveTimer = setInterval(() => {
+                if (isPlaying) {
+                    moveTarget();
+                }
+            }, 1000);
+        }
+
+        // Hàm bắt đầu trò chơi
+        function startGame() {
+            score = 0;
+            timeLeft = 30;
+            isPlaying = true;
+
+            scoreDisplay.textContent = score;
+            timeDisplay.textContent = timeLeft;
+            resultMessage.style.display = 'none';
+            startBtn.disabled = true;
+
+            // Hiển thị mục tiêu và đặt vị trí đầu tiên
+            target.style.display = 'block';
+            moveTarget();
+            resetAutoMove();
+
+            // Đếm ngược thời gian mỗi 1 giây
+            countdownTimer = setInterval(() => {
+                timeLeft--;
+                timeDisplay.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        // Hàm kết thúc trò chơi khi hết giờ
+        function endGame() {
+isPlaying = false;
+            clearInterval(countdownTimer);
+            clearInterval(moveTimer);
+
+            // Khóa thao tác: ẩn mục tiêu, bật lại nút Bắt đầu
+            target.style.display = 'none';
+            startBtn.disabled = false;
+            startBtn.textContent = 'Chơi lại';
+
+            // Hiển thị tổng số điểm đạt được
+            resultMessage.innerHTML = `Hết giờ!<br>Tổng số điểm của bạn: <span style="color: #38bdf8; font-size: 32px;">${score}</span>`;
+            resultMessage.style.display = 'block';
+        }
+
+        // Sự kiện click trúng mục tiêu
+        target.addEventListener('click', () => {
+            if (!isPlaying) return;
+
+            score++;
+            scoreDisplay.textContent = score;
+
+            // Đổi vị trí ngay lập tức và reset bộ đếm 1 giây
+            moveTarget();
+            resetAutoMove();
+        });
+
+        // Sự kiện nhấn nút Bắt đầu
+        startBtn.addEventListener('click', startGame);
+    </script>
+
+</body>
+</html>

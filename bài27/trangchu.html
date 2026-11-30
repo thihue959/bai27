@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ - Nguyễn Thị Huệ (241A010760)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: #f4f7fb; color: #1e293b; }
+    header {
+      background: linear-gradient(120deg, #0f172a, #1d4ed8);
+      color: #fff;
+      padding: 24px 20px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 20px; }
+    .profile { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .profile img {
+      width: 80px; height: 80px; border-radius: 50%;
+      object-fit: cover; border: 3px solid #93c5fd; background: #fff;
+    }
+    .profile h1 { font-size: 24px; margin-bottom: 4px; }
+    .profile p { color: #dbeafe; font-size: 14px; }
+    nav {
+      background: #fff; border-bottom: 1px solid #e2e8f0;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .menu {
+      max-width: 1020px; margin: 0 auto; padding: 12px 20px;
+      display: flex; gap: 10px; flex-wrap: wrap; list-style: none;
+    }
+    .menu a {
+      text-decoration: none; color: #1e293b; background: #eef2ff;
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      transition: 0.2s;
+    }
+    .menu a:hover, .menu a.primary { background: #2563eb; color: #fff; }
+    .card {
+      background: #fff; border-radius: 12px; padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+    .item {
+      border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc;
+    }
+    .item h3 { font-size: 16px; margin-bottom: 6px; color: #0f172a; }
+    .item p { font-size: 13px; color: #475569; margin-bottom: 10px; }
+    .btn {
+      display: inline-block; text-decoration: none; background: #2563eb;
+      color: #fff; padding: 7px 12px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap profile">
+      <img src="https://ui-avatars.com/api/?name=Nguyen+Thi+Hue&background=38bdf8&color=0f172a&size=128" alt="Ảnh sinh viên" />
+      <div>
+        <h1>Nguyễn Thị Huệ</h1>
+        <p>Mã số sinh viên: <strong>241A010760</strong> • Đề thi cuối kỳ - Bài tập 27</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul class="menu">
+      <li><a href="trangchu.html" class="primary">Trang chủ</a></li>
+      <li><a href="index.html">Website Lập trình Java (Bài 27)</a></li>
+      <li><a href="bt25.html">Kết quả Bài tập 25</a></li>
+      <li><a href="index(1).html">Kết quả Bài tập 26</a></li>
+      <li><a href="index.html#thuc-hanh">Kiểm tra & Thi</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap">
+    <section class="card">
+<h2>Thông tin sinh viên & Danh mục bài tập</h2>
+      <p style="margin-top:6px;color:#475569;font-size:14px;">
+        Họ tên: <strong>Nguyễn Thị Huệ</strong> — MSSV: <strong>241A010760</strong>. Chọn mục bên dưới để mở trang bài tập hoặc hệ thống dạy học Java.
+      </p>
+      <div class="grid">
+        <div class="item">
+          <h3>Bài tập 25</h3>
+          <p>Trang kết quả bài tập 25 gồm 2 ảnh minh họa.</p>
+          <a class="btn" href="bt25.html">Mở Bài tập 25</a>
+        </div>
+        <div class="item">
+          <h3>Bài tập 26</h3>
+          <p>Game kiểm tra tốc độ phản xạ nâng cấp 2 (3 cấp độ, Top 5).</p>
+          <a class="btn" href="index(1).html">Mở Bài tập 26</a>
+        </div>
+        <div class="item">
+          <h3>Bài tập 27 - Dạy học Java</h3>
+          <p>Lý thuyết 4 mức độ, tạo đề + 5 test/bài, Kiểm tra, Thi & Chấm điểm.</p>
+          <a class="btn" href="index.html">Mở Bài tập 27</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

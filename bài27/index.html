@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hỗ Trợ Dạy Học Lập Trình Java - 241A010760</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; line-height: 1.55; }
+    header {
+      background: linear-gradient(135deg, #1e293b, #0284c7);
+      color: #fff; padding: 18px 20px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 20px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .role-switch { display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.15); padding: 6px 10px; border-radius: 10px; }
+    .role-switch button {
+      border: none; padding: 6px 12px; border-radius: 7px; font-weight: 600; cursor: pointer;
+      background: transparent; color: #fff;
+    }
+    .role-switch button.active { background: #fff; color: #0f172a; }
+
+    nav {
+      background: #fff; border-bottom: 1px solid #cbd5e1;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 10px 20px;
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .nav-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b;
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .nav-btn:hover, .nav-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+
+    .card {
+      background: #fff; border-radius: 12px; padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); margin-bottom: 18px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    h2 { font-size: 20px; margin-bottom: 10px; color: #0f172a; }
+    h3 { font-size: 16px; margin: 14px 0 6px; color: #1e3a8a; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: #e0f2fe; color: #0369a1;
+    }
+    .ex-box {
+      border: 1px solid #e2e8f0; background: #f8fafc;
+      border-radius: 10px; padding: 12px 14px; margin-top: 8px;
+    }
+    details summary { cursor: pointer; font-weight: 600; color: #0284c7; margin-top: 6px; }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 10px 12px;
+      border-radius: 8px; overflow-x: auto; font-size: 13px; margin-top: 6px;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 14px; background: #fff;
+    }
+textarea { min-height: 90px; font-family: Consolas, monospace; }
+    .btn {
+      background: #0284c7; color: #fff; border: none; padding: 9px 15px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn-success { background: #16a34a; }
+    .btn-success:hover { background: #15803d; }
+    .btn-dark { background: #334155; }
+    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .sub-tab {
+      border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a;
+      padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .sub-tab.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .result-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #86efac; color: #14532d; font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #f8fafc; }
+    .check-list label { display: flex; align-items: center; gap: 8px; font-weight: 500; margin: 6px 0; }
+    .check-list input[type="checkbox"] { width: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1>Website Hỗ Trợ Dạy Học Môn Lập Trình Java</h1>
+        <small>Biên soạn: Nguyễn Thị Huệ (MSSV: 241A010760) • Lý thuyết, Bài tập, Kiểm tra & Thi</small>
+      </div>
+      <div class="role-switch">
+        <span>Quyền hiện tại:</span>
+        <button id="roleStudentBtn" class="active" type="button" onclick="setRole('Sinh viên')">Sinh viên</button>
+        <button id="roleTeacherBtn" type="button" onclick="setRole('Giáo viên')">Giáo viên</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-btn" href="trangchu.html">← Trang chủ</a>
+      <button class="nav-btn active" data-tab="intro" onclick="showTab('intro')">Giới thiệu</button>
+      <button class="nav-btn" data-tab="c1" onclick="showTab('c1')">Chương 1: Cơ bản</button>
+      <button class="nav-btn" data-tab="c2" onclick="showTab('c2')">Chương 2: Rẽ nhánh & Lặp</button>
+      <button class="nav-btn" data-tab="c3" onclick="showTab('c3')">Chương 3: Lập trình OOP</button>
+      <button class="nav-btn" data-tab="c4" onclick="showTab('c4')">Chương 4: Mảng & List</button>
+      <button class="nav-btn" id="thuc-hanh" data-tab="practice" onclick="showTab('practice')">Bài tập thực hành (Kiểm tra & Thi)</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- TRANG CHÍNH: GIỚI THIỆU -->
+    <section id="intro" class="section active card">
+      <h2>Giới thiệu Website Dạy Học Môn Lập Trình Java</h2>
+      <p>
+        Hệ thống cung cấp đầy đủ bài giảng theo từng Chương, danh sách bài tập chia 4 mức từ dễ đến khó kèm lời giải,
+        cùng môi trường thực hành gồm <strong>Tạo bài tập</strong>, <strong>Kiểm tra</strong>, <strong>Thi</strong> và <strong>Chấm điểm trực tiếp</strong>.
+      </p>
+      <div class="form-grid" style="margin-top:14px;">
+        <div class="ex-box">
+          <h3>1. Lý thuyết & 4 Mức độ</h3>
+          <p>Mức 1 (Dễ) → Mức 2 (Trung bình dễ) → Mức 3 (Vận dụng) → Mức 4 (Nâng cao), có lời giải mẫu từng bài.</p>
+        </div>
+        <div class="ex-box">
+          <h3>2. Kiểm tra & Thi</h3>
+          <p>Sinh viên nhập Họ tên & Mã SV; phần Kiểm tra chọn 1 bài, phần Thi chọn 2–3 bài và nộp lời giải để chấm điểm.</p>
+        </div>
+        <div class="ex-box">
+          <h3>3. Chấm điểm trực tiếp</h3>
+          <p>Giáo viên tạo bài tập kèm 5 bộ test (mỗi test đúng 2 điểm, tối đa 10 điểm/bài), lưu <code>localStorage</code> và giao đề thi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÁC CHƯƠNG LÝ THUYẾT -->
+    <section id="c1" class="section card">
+      <span class="badge">Chương 1</span>
+      <h2>Tổng Quan Java, Biến, Kiểu Dữ Liệu & Nhập Xuất</h2>
+<p>
+        Java là ngôn ngữ lập trình hướng đối tượng, chạy trên máy ảo JVM (Write Once, Run Anywhere).
+        Các kiểu dữ liệu nguyên thủy phổ biến gồm <code>int</code>, <code>long</code>, <code>double</code>, <code>boolean</code>, <code>char</code> và lớp <code>String</code>.
+      </p>
+      <div id="c1-exercises"></div>
+    </section>
+
+    <section id="c2" class="section card">
+      <span class="badge">Chương 2</span>
+      <h2>Cấu Trúc Điều Khiển, Rẽ Nhánh & Vòng Lặp</h2>
+      <p>
+        Sử dụng <code>if - else</code>, <code>switch</code> để rẽ nhánh; sử dụng <code>for</code>, <code>while</code>, <code>do - while</code> để lặp theo điều kiện hoặc số lần xác định.
+      </p>
+      <div id="c2-exercises"></div>
+    </section>
+
+    <section id="c3" class="section card">
+      <span class="badge">Chương 3</span>
+      <h2>Lập Trình Hướng Đối Tượng (OOP) Trong Java</h2>
+      <p>
+        Bốn tính chất cốt lõi của OOP: <strong>Đóng gói</strong> (<code>private</code>, getter/setter), <strong>Kế thừa</strong> (<code>extends</code>), <strong>Đa hình</strong> (ghi đè phương thức) và <strong>Trừu tượng</strong> (<code>abstract class</code>, <code>interface</code>).
+      </p>
+      <div id="c3-exercises"></div>
+    </section>
+
+    <section id="c4" class="section card">
+      <span class="badge">Chương 4</span>
+      <h2>Mảng Một Chiều, Chuỗi & ArrayList</h2>
+      <p>
+        Mảng có kích thước cố định (<code>int[] a = new int[n]</code>), trong khi <code>ArrayList</code> cho phép thêm/xóa phần tử linh hoạt và duyệt bằng vòng lặp <code>for-each</code>.
+      </p>
+      <div id="c4-exercises"></div>
+    </section>
+
+    <!-- PHẦN BÀI TẬP THỰC HÀNH -->
+    <section id="practice" class="section card">
+      <div class="top-bar">
+        <h2>Phần Bài Tập Thực Hành</h2>
+        <span class="badge" id="currentRoleBadge">Quyền: Sinh viên</span>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="sub-test-exam" onclick="showSub('sub-test-exam')">Cửa sổ Kiểm tra / Thi</button>
+        <button class="sub-tab" data-sub="sub-create" onclick="showSub('sub-create')">Tạo bài tập & Bộ test</button>
+        <button class="sub-tab" data-sub="sub-grade" onclick="showSub('sub-grade')">Chấm điểm trực tiếp</button>
+      </div>
+
+      <!-- CỬA SỔ KIỂM TRA CHO TỪNG PHẦN (KIỂM TRA: 1 BÀI | THI: 2-3 BÀI) -->
+      <div id="sub-test-exam">
+        <h3>Thông tin sinh viên & Chọn Phần</h3>
+        <div class="form-grid">
+          <div>
+            <label>Họ và tên sinh viên</label>
+            <input id="svName" type="text" placeholder="Ví dụ: Nguyễn Thị Huệ" />
+          </div>
+          <div>
+            <label>Mã số sinh viên</label>
+<input id="svId" type="text" placeholder="Ví dụ: 241A010760" />
+          </div>
+          <div>
+            <label>Chọn Phần</label>
+            <select id="partMode" onchange="renderPartSelector()">
+              <option value="KiemTra">Kiểm tra (chọn 1 bài tập)</option>
+              <option value="Thi">Thi (chọn 2 đến 3 bài tập)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="partProblemArea" class="ex-box"></div>
+
+        <div style="margin-top:12px;">
+          <label>Lời giải của sinh viên (nhập kết quả đầu ra hoặc mã lời giải)</label>
+          <textarea id="svSolution" placeholder="Nhập lời giải cho (các) bài tập đã chọn..."></textarea>
+        </div>
+        <button class="btn btn-success" style="margin-top:10px;" onclick="submitStudentWork()">Nộp bài & Chấm điểm</button>
+        <div id="studentGradeResult"></div>
+      </div>
+
+      <!-- TẠO BÀI TẬP (ĐỀ BÀI + 5 BỘ TEST, MỖI TEST 2 ĐIỂM, LƯU LOCALSTORAGE) -->
+      <div id="sub-create" style="display:none;">
+        <h3>Tạo Bài Tập Mới (Mỗi bài 5 bộ test, mỗi bộ test đúng = 2 điểm)</h3>
+        <div class="form-grid">
+          <div>
+            <label>Tên bài tập</label>
+            <input id="newTitle" type="text" placeholder="Ví dụ: Tính tổng số chẵn trong mảng" />
+          </div>
+          <div>
+            <label>Mức độ</label>
+            <select id="newLevel">
+              <option value="Dễ">Dễ</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Khó">Khó</option>
+            </select>
+          </div>
+          <div>
+            <label>Phân loại Phần</label>
+            <select id="newPart">
+              <option value="KiemTra">Kiểm tra</option>
+              <option value="Thi">Thi</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>Nội dung đề bài</label>
+          <textarea id="newDesc" placeholder="Mô tả yêu cầu đầu vào, đầu ra..."></textarea>
+        </div>
+        <h3>5 Bộ test (Đầu vào -> Đầu ra mong đợi; mỗi test đúng tính 2 điểm)</h3>
+        <div class="form-grid" id="testInputsGrid"></div>
+        <button class="btn" onclick="addProblem()">Lưu bài tập vào LocalStorage</button>
+      </div>
+
+      <!-- CHẤM ĐIỂM TRỰC TIẾP (DANH SÁCH BÀI TẬP, CHỌN ĐỀ THI GIAO CHO SV, CHẤM ĐIỂM) -->
+      <div id="sub-grade" style="display:none;">
+        <h3>Danh Sách Bài Tập, Giao Đề Thi & Chấm Điểm Trực Tiếp</h3>
+        <div class="ex-box">
+          <label>Chọn các bài tập đưa vào Đề thi giao cho sinh viên:</label>
+          <div id="assignExamList" class="check-list"></div>
+          <button class="btn btn-dark" onclick="assignExam()">Giao đề thi đã chọn</button>
+<span id="assignStatus" style="margin-left:10px;font-size:13px;font-weight:600;color:#15803d;"></span>
+        </div>
+
+        <h3>Danh sách bài tập hiện có (Mức Dễ / Trung bình / Khó)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Tên bài</th>
+              <th>Mức</th>
+              <th>Phần</th>
+              <th>Số test</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="problemTableBody"></tbody>
+        </table>
+
+        <h3>Chấm điểm trực tiếp bài nộp của sinh viên</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Sinh viên</th>
+              <th>Mã SV</th>
+              <th>Phần</th>
+              <th>Bài làm</th>
+              <th>Điểm tự động</th>
+              <th>Điểm GV chấm (0-10)</th>
+              <th>Lưu</th>
+            </tr>
+          </thead>
+          <tbody id="submissionTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+<script>
+    const STORAGE_PROBLEMS = "java27_problems_v1";
+    const STORAGE_SUBMISSIONS = "java27_submissions_v1";
+    const STORAGE_ASSIGNED_EXAM = "java27_assigned_exam_v1";
+
+    const CHAPTER_EXERCISES = {
+      c1: [
+        { level: "Mức 1 (Dễ)", title: "In thông tin sinh viên", desc: "Nhập tên và tuổi, in ra màn hình.", sol: "System.out.println(\"Ten: \" + ten + \", Tuoi: \" + tuoi);" },
+        { level: "Mức 2 (Trung bình dễ)", title: "Tính diện tích hình chữ nhật", desc: "Nhập chiều dài và chiều rộng kiểu double, tính diện tích.", sol: "double dienTich = dai * rong;\nSystem.out.println(dienTich);" },
+        { level: "Mức 3 (Vận dụng)", title: "Đổi độ C sang độ F", desc: "Công thức F = C * 1.8 + 32.", sol: "double f = c * 1.8 + 32;\nSystem.out.printf(\"%.2f\", f);" },
+        { level: "Mức 4 (Nâng cao)", title: "Tách chữ số nguyên 3 chữ số", desc: "Nhập số 100..999, in hàng trăm, chục, đơn vị.", sol: "int tram = n / 100, chuc = (n / 10) % 10, dv = n % 10;" }
+      ],
+      c2: [
+        { level: "Mức 1 (Dễ)", title: "Kiểm tra số chẵn lẻ", desc: "Nhập số nguyên n, in Chẵn hoặc Lẻ.", sol: "System.out.println(n % 2 == 0 ? \"Chan\" : \"Le\");" },
+        { level: "Mức 2 (Trung bình dễ)", title: "Tổng 1 đến N", desc: "Tính tổng các số nguyên từ 1 đến N bằng vòng lặp for.", sol: "int sum = 0;\nfor (int i = 1; i <= n; i++) sum += i;" },
+        { level: "Mức 3 (Vận dụng)", title: "Kiểm tra số nguyên tố", desc: "Kiểm tra n có phải số nguyên tố không.", sol: "boolean isPrime = n >= 2;\nfor (int i = 2; i * i <= n; i++) if (n % i == 0) isPrime = false;" },
+        { level: "Mức 4 (Nâng cao)", title: "Số hoàn hảo", desc: "In các số hoàn hảo nhỏ hơn N.", sol: "for (int x = 2; x < n; x++) { int s = 0; for (int d = 1; d < x; d++) if (x % d == 0) s += d; if (s == x) System.out.println(x); }" }
+      ],
+      c3: [
+        { level: "Mức 1 (Dễ)", title: "Lớp SinhVien cơ bản", desc: "Tạo lớp gồm maSV, hoTen và phương thức inThongTin().", sol: "class SinhVien {\n  String maSV, hoTen;\n  void inThongTin() { System.out.println(maSV + \" - \" + hoTen); }\n}" },
+        { level: "Mức 2 (Trung bình dễ)", title: "Đóng gói lớp HinhTron", desc: "Thuộc tính private radius, getter/setter và tinhChuVi().", sol: "private double radius;\npublic double getChuVi() { return 2 * Math.PI * radius; }" },
+        { level: "Mức 3 (Vận dụng)", title: "Kế thừa NhanVien & Luong", desc: "NhanVienChinhThuc kế thừa NhanVien và ghi đè tinhLuong().", sol: "class NhanVienChinhThuc extends NhanVien {\n  @Override double tinhLuong() { return luongCoBan * heSo; }\n}" },
+{ level: "Mức 4 (Nâng cao)", title: "Đa hình hệ thống ThanhToan", desc: "Interface ThanhToan với ThanhToanThe và ThanhToanVi.", sol: "interface ThanhToan { void thanhToan(double soTien); }" }
+      ],
+      c4: [
+        { level: "Mức 1 (Dễ)", title: "Tìm phần tử lớn nhất mảng", desc: "Cho mảng int[], tìm giá trị max.", sol: "int max = a[0];\nfor (int x : a) if (x > max) max = x;" },
+        { level: "Mức 2 (Trung bình dễ)", title: "Đếm số chia hết cho 3", desc: "Đếm bao nhiêu phần tử trong mảng chia hết cho 3.", sol: "int cnt = 0;\nfor (int x : a) if (x % 3 == 0) cnt++;" },
+        { level: "Mức 3 (Vận dụng)", title: "Chuẩn hóa họ tên", desc: "Xóa khoảng trắng thừa và viết hoa chữ cái đầu mỗi từ.", sol: "String[] parts = s.trim().toLowerCase().split(\"\\\\s+\");" },
+        { level: "Mức 4 (Nâng cao)", title: "Quản lý danh sách điểm ArrayList", desc: "Thêm điểm, lọc điểm >= 8.0 và tính trung bình.", sol: "ArrayList<Double> ds = new ArrayList<>();" }
+      ]
+    };
+
+    const DEFAULT_PROBLEMS = [
+      {
+        id: "p1", title: "Tính tổng 2 số nguyên a và b", level: "Dễ", part: "KiemTra",
+        desc: "Nhập 2 số nguyên a và b, xuất tổng a + b.",
+        tests: [
+          { input: "2 3", output: "5" },
+          { input: "10 20", output: "30" },
+          { input: "-5 5", output: "0" },
+          { input: "0 7", output: "7" },
+          { input: "100 250", output: "350" }
+        ]
+      },
+      {
+        id: "p2", title: "Tính giai thừa N!", level: "Trung bình", part: "Thi",
+        desc: "Nhập số nguyên không âm N (N <= 12), xuất N!.",
+        tests: [
+          { input: "0", output: "1" },
+          { input: "1", output: "1" },
+          { input: "3", output: "6" },
+          { input: "4", output: "24" },
+          { input: "5", output: "120" }
+        ]
+      },
+      {
+        id: "p3", title: "Tìm số lớn nhất trong dãy số", level: "Khó", part: "Thi",
+        desc: "Nhập dãy số cách nhau bởi dấu cách, xuất giá trị lớn nhất.",
+        tests: [
+          { input: "1 5 3", output: "5" },
+          { input: "-10 -2 -7", output: "-2" },
+          { input: "9 9 9", output: "9" },
+          { input: "4 12 8 2", output: "12" },
+          { input: "0 -1 6", output: "6" }
+        ]
+      }
+    ];
+
+    let currentRole = "Sinh viên";
+
+    function loadProblems() {
+      const raw = localStorage.getItem(STORAGE_PROBLEMS);
+      if (!raw) {
+        localStorage.setItem(STORAGE_PROBLEMS, JSON.stringify(DEFAULT_PROBLEMS));
+        return [...DEFAULT_PROBLEMS];
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveProblems(list) {
+      localStorage.setItem(STORAGE_PROBLEMS, JSON.stringify(list));
+    }
+
+    function loadSubmissions() {
+      return JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS) || "[]");
+    }
+
+    function saveSubmissions(list) {
+localStorage.setItem(STORAGE_SUBMISSIONS, JSON.stringify(list));
+    }
+
+    function renderChapterExercises() {
+      ["c1", "c2", "c3", "c4"].forEach((cid) => {
+        const box = document.getElementById(cid + "-exercises");
+        box.innerHTML = CHAPTER_EXERCISES[cid].map((ex) => `
+          <div class="ex-box">
+            <span class="badge">${ex.level}</span>
+            <strong>${ex.title}</strong>
+            <p style="font-size:14px;margin-top:4px;">${ex.desc}</p>
+            <details>
+              <summary>Xem lời giải mẫu</summary>
+              <pre>${ex.sol}</pre>
+            </details>
+          </div>
+        `).join("");
+      });
+    }
+
+    function renderCreateTestInputs() {
+      const grid = document.getElementById("testInputsGrid");
+      grid.innerHTML = Array.from({ length: 5 }, (_, i) => `
+        <div class="ex-box">
+          <strong>Test ${i + 1} (2 điểm)</strong>
+          <label style="margin-top:6px;">Input</label>
+          <input type="text" id="t-in-${i}" placeholder="Đầu vào test ${i + 1}" />
+          <label style="margin-top:6px;">Expected Output</label>
+          <input type="text" id="t-out-${i}" placeholder="Đầu ra test ${i + 1}" />
+        </div>
+      `).join("");
+    }
+
+    function addProblem() {
+      const title = document.getElementById("newTitle").value.trim();
+      const level = document.getElementById("newLevel").value;
+      const part = document.getElementById("newPart").value;
+      const desc = document.getElementById("newDesc").value.trim();
+      if (!title || !desc) {
+        alert("Vui lòng nhập đầy đủ tên bài tập và nội dung đề bài.");
+        return;
+      }
+      const tests = Array.from({ length: 5 }, (_, i) => ({
+        input: document.getElementById(`t-in-${i}`).value.trim() || `test_${i + 1}`,
+        output: document.getElementById(`t-out-${i}`).value.trim() || `kq_${i + 1}`
+      }));
+      const list = loadProblems();
+      list.push({ id: "p_" + Date.now(), title, level, part, desc, tests });
+      saveProblems(list);
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newDesc").value = "";
+      for (let i = 0; i < 5; i++) {
+        document.getElementById(`t-in-${i}`).value = "";
+        document.getElementById(`t-out-${i}`).value = "";
+      }
+      alert("Đã lưu bài tập mới vào LocalStorage!");
+      refreshAllPracticeUI();
+    }
+
+    function deleteProblem(id) {
+      const list = loadProblems().filter((p) => p.id !== id);
+      saveProblems(list);
+      refreshAllPracticeUI();
+    }
+
+    function renderPartSelector() {
+      const mode = document.getElementById("partMode").value;
+      const problems = loadProblems();
+      const assignedIds = JSON.parse(localStorage.getItem(STORAGE_ASSIGNED_EXAM) || "[]");
+      const area = document.getElementById("partProblemArea");
+
+      if (mode === "KiemTra") {
+        const list = problems.filter((p) => p.part === "KiemTra");
+const pool = list.length ? list : problems;
+        area.innerHTML = `
+          <label>Cửa sổ Phần Kiểm tra — Chọn 1 bài tập:</label>
+          <select id="selectedSingleProblem">
+            ${pool.map((p) => `<option value="${p.id}">[${p.level}] ${p.title} — ${p.desc}</option>`).join("")}
+          </select>
+        `;
+      } else {
+        const examPool = assignedIds.length
+          ? problems.filter((p) => assignedIds.includes(p.id))
+          : problems.filter((p) => p.part === "Thi");
+        const finalPool = examPool.length ? examPool : problems;
+        area.innerHTML = `
+          <label>Cửa sổ Phần Thi — Chọn từ 2 đến 3 bài tập:</label>
+          <div class="check-list" id="examCheckList">
+            ${finalPool.map((p) => `
+              <label>
+                <input type="checkbox" value="${p.id}" />
+                <span><strong>[${p.level}] ${p.title}</strong>: ${p.desc}</span>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function submitStudentWork() {
+      const name = document.getElementById("svName").value.trim();
+      const msv = document.getElementById("svId").value.trim();
+      const sol = document.getElementById("svSolution").value.trim();
+      const mode = document.getElementById("partMode").value;
+      const problems = loadProblems();
+
+      if (!name || !msv || !sol) {
+        alert("Vui lòng nhập Họ tên, Mã SV và lời giải trước khi nộp bài.");
+        return;
+      }
+
+      let chosenIds = [];
+      if (mode === "KiemTra") {
+        const val = document.getElementById("selectedSingleProblem")?.value;
+        if (!val) { alert("Không có bài kiểm tra."); return; }
+        chosenIds = [val];
+      } else {
+        chosenIds = Array.from(document.querySelectorAll("#examCheckList input[type='checkbox']:checked")).map((c) => c.value);
+        if (chosenIds.length < 2 || chosenIds.length > 3) {
+          alert("Phần Thi yêu cầu chọn từ 2 đến 3 bài tập!");
+          return;
+        }
+      }
+
+      // Chấm điểm tự động dựa trên các bộ test (mỗi bộ test đúng = 2 điểm, tối đa 10 điểm/bài)
+      let passedTests = 0;
+      let totalTests = 0;
+      chosenIds.forEach((pid) => {
+        const prob = problems.find((p) => p.id === pid);
+        if (prob && Array.isArray(prob.tests)) {
+          totalTests += prob.tests.length;
+          prob.tests.forEach((t) => {
+            if (sol.includes(t.output) || sol.toLowerCase().includes(t.output.toLowerCase())) {
+              passedTests++;
+            }
+          });
+        }
+      });
+
+      const autoScore = Math.min(10, passedTests * 2);
+      const chosenTitles = chosenIds.map((id) => problems.find((p) => p.id === id)?.title || id).join(", ");
+      const sub = {
+        id: "s_" + Date.now(),
+        name, msv, mode,
+        problemsText: chosenTitles,
+        solution: sol,
+        autoScore,
+        teacherScore: autoScore
+      };
+
+      const subs = loadSubmissions();
+      subs.unshift(sub);
+      saveSubmissions(subs);
+
+      document.getElementById("studentGradeResult").innerHTML = `
+        <div class="result-box">
+          Đã nộp bài thành công! Sinh viên: ${name} (${msv}) • Phần: ${mode === "KiemTra" ? "Kiểm tra" : "Thi"}<br/>
+          Bài đã chọn: ${chosenTitles}<br/>
+          Kết quả test: ${passedTests}/${totalTests} test khớp • Điểm tự động: ${autoScore}/10
+        </div>
+      `;
+      renderSubmissionsTable();
+    }
+
+    function assignExam() {
+      const ids = Array.from(document.querySelectorAll("#assignExamList input[type='checkbox']:checked")).map((c) => c.value);
+      localStorage.setItem(STORAGE_ASSIGNED_EXAM, JSON.stringify(ids));
+      document.getElementById("assignStatus").textContent = `Đã giao ${ids.length} bài tập cho đề thi sinh viên.`;
+      renderPartSelector();
+    }
+
+    function updateTeacherScore(subId) {
+      const val = parseFloat(document.getElementById("tscore_" + subId).value);
+      if (Number.isNaN(val) || val < 0 || val > 10) {
+        alert("Điểm phải nằm trong khoảng 0 đến 10.");
+        return;
+      }
+      const subs = loadSubmissions().map((s) => (s.id === subId ? { ...s, teacherScore: val } : s));
+      saveSubmissions(subs);
+      alert("Đã cập nhật điểm của giáo viên!");
+    }
+
+    function renderManageTables() {
+      const problems = loadProblems();
+      const assignedIds = JSON.parse(localStorage.getItem(STORAGE_ASSIGNED_EXAM) || "[]");
+
+      document.getElementById("assignExamList").innerHTML = problems.map((p) => `
+<label>
+          <input type="checkbox" value="${p.id}" ${assignedIds.includes(p.id) ? "checked" : ""} />
+          <span>[${p.level} - ${p.part}] <strong>${p.title}</strong></span>
+        </label>
+      `).join("");
+
+      document.getElementById("problemTableBody").innerHTML = problems.map((p) => `
+        <tr>
+          <td><strong>${p.title}</strong><br/><small>${p.desc}</small></td>
+          <td>${p.level}</td>
+          <td>${p.part === "KiemTra" ? "Kiểm tra" : "Thi"}</td>
+          <td>${p.tests?.length || 5} test (2đ/test)</td>
+          <td><button class="btn" style="padding:5px 10px;font-size:12px;background:#dc2626;" onclick="deleteProblem('${p.id}')">Xóa</button></td>
+        </tr>
+      `).join("");
+
+      renderSubmissionsTable();
+    }
+
+    function renderSubmissionsTable() {
+      const subs = loadSubmissions();
+      const body = document.getElementById("submissionTableBody");
+      if (!subs.length) {
+        body.innerHTML = `<tr><td colspan="7" style="text-align:center;">Chưa có bài nộp nào.</td></tr>`;
+        return;
+      }
+      body.innerHTML = subs.map((s) => `
+        <tr>
+          <td>${s.name}</td>
+          <td>${s.msv}</td>
+          <td>${s.mode === "KiemTra" ? "Kiểm tra" : "Thi"}<br/><small>${s.problemsText}</small></td>
+          <td><pre style="margin:0;max-width:220px;">${s.solution}</pre></td>
+          <td><strong>${s.autoScore}</strong></td>
+          <td><input id="tscore_${s.id}" type="number" min="0" max="10" step="0.5" value="${s.teacherScore}" style="width:75px;" /></td>
+          <td><button class="btn btn-success" style="padding:5px 10px;font-size:12px;" onclick="updateTeacherScore('${s.id}')">Lưu</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById("roleStudentBtn").classList.toggle("active", role === "Sinh viên");
+      document.getElementById("roleTeacherBtn").classList.toggle("active", role === "Giáo viên");
+      document.getElementById("currentRoleBadge").textContent = "Quyền: " + role;
+      if (role === "Giáo viên") {
+        showTab("practice");
+        showSub("sub-grade");
+      } else {
+        showSub("sub-test-exam");
+      }
+    }
+
+    function showTab(tabId) {
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelectorAll(".nav-btn[data-tab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+    }
+
+    function showSub(subId) {
+      ["sub-test-exam", "sub-create", "sub-grade"].forEach((id) => {
+        document.getElementById(id).style.display = id === subId ? "block" : "none";
+      });
+      document.querySelectorAll(".sub-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sub === subId);
+      });
+    }
+
+    function refreshAllPracticeUI() {
+      renderPartSelector();
+renderManageTables();
+    }
+
+    renderChapterExercises();
+    renderCreateTestInputs();
+    refreshAllPracticeUI();
+  </script>
+</body>
+</html>

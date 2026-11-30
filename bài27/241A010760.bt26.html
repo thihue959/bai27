@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>241A010760 - Bài tập 26</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; }
+    header { background: #1e3a8a; color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    header img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #fff; }
+    nav { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 8px 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #1e293b; background: #e2e8f0; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+    .wrap { max-width: 960px; margin: 16px auto; padding: 0 16px; display: grid; gap: 14px; }
+    .box { background: #fff; padding: 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    input, button { padding: 6px 10px; border-radius: 6px; border: 1px solid #94a3b8; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .hud { display: flex; gap: 18px; flex-wrap: wrap; font-weight: bold; margin-bottom: 10px; }
+    #arena { width: 600px; height: 400px; max-width: 100%; position: relative; background: #1e293b; border: 3px solid #0f172a; border-radius: 8px; overflow: hidden; margin: 0 auto; }
+    #target { width: 40px; height: 40px; border-radius: 50%; background: #ef4444; border: 2px solid #fff; position: absolute; display: none; cursor: pointer; }
+    #msg { position: absolute; inset: 0; background: rgba(0,0,0,.78); color: #fff; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 6px; font-size: 20px; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    ul { padding-left: 18px; font-size: 14px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://ui-avatars.com/api/?name=Nguyen+Thi+Hue&background=93c5fd&color=0f172a" alt="Avatar" />
+    <div>
+      <h2>Nguyễn Thị Huệ</h2>
+      <small>MSSV: 241A010760 • Bài tập 26</small>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#game-box">Trang chủ</a>
+    <a href="bt23.html">Bài 23</a>
+    <a href="bt23a.html">Bài 23a</a>
+    <a href="241A010760bt23b.html">Bài 23b</a>
+    <a href="huongdan.html">Hướng dẫn</a>
+    <a href="#about-box">Mô tả Trò chơi</a>
+  </nav>
+
+  <div class="wrap">
+    <div id="game-box" class="box">
+      <div class="bar">
+<input id="pname" type="text" value="Nguyễn Thị Huệ" placeholder="Tên người chơi" />
+        <input id="pmssv" type="text" value="241A010760" placeholder="MSSV" style="width:130px" />
+        <label>Giây: <input id="ptime" type="number" value="30" min="5" max="300" style="width:70px" /></label>
+        <button id="startBtn">Bắt đầu chơi</button>
+        <button id="bgBtn" type="button">Đổi màu nền</button>
+        <button id="svBtn" type="button">Người chơi</button>
+      </div>
+      <div class="hud">
+        <div>Điểm: <span id="score">0</span></div>
+        <div>Thời gian: <span id="time">30</span>s</div>
+        <div>Cấp: <span id="lvText">Level 1</span></div>
+      </div>
+      <div id="arena">
+        <div id="target"></div>
+        <div id="msg"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Top 5 người chơi tốt nhất</h3>
+      <table>
+        <thead><tr><th>#</th><th>Tên</th><th>MSSV</th><th>Điểm</th><th>Level</th></tr></thead>
+        <tbody id="top5"></tbody>
+      </table>
+    </div>
+
+    <div id="guide-box" class="box">
+      <h3>Hướng dẫn</h3>
+      <ul>
+        <li>Tự nhập Tên và MSSV ở ô bên cạnh hoặc bấm "Người chơi" để sửa tên & MSSV; chọn thời gian rồi bấm "Bắt đầu chơi".</li>
+        <li>Click mục tiêu trước khi nhảy; vượt &gt; 2/3 điểm tối đa mỗi Level để lên cấp.</li>
+      </ul>
+    </div>
+
+    <div id="about-box" class="box">
+      <h3>Mô tả Trò chơi</h3>
+      <p style="font-size:14px;margin-top:6px;">Game kiểm tra tốc độ phản xạ chuột trong khung 600px x 400px với 3 cấp độ tốc độ, đổi màu nền ngẫu nhiên và lưu Top 5 điểm cao.</p>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "bt26_top5";
+    const LV = {
+      1: { name: "Level 1 (Chậm)", ms: 1100, max: 15 },
+      2: { name: "Level 2 (Trung bình)", ms: 750, max: 30 },
+      3: { name: "Level 3 (Nhanh)", ms: 480, max: 45 }
+    };
+    const COLORS = ["#1e293b", "#172554", "#14532d", "#450a0a", "#3b0764"];
+
+    const arena = document.getElementById("arena"), target = document.getElementById("target"),
+          startBtn = document.getElementById("startBtn"), bgBtn = document.getElementById("bgBtn"),
+          svBtn = document.getElementById("svBtn"), pname = document.getElementById("pname"),
+          pmssv = document.getElementById("pmssv"), ptime = document.getElementById("ptime"),
+          scoreEl = document.getElementById("score"), timeEl = document.getElementById("time"),
+          lvText = document.getElementById("lvText"), msg = document.getElementById("msg"),
+          top5El = document.getElementById("top5");
+
+    let score = 0, timeLeft = 30, lv = 1, playing = false, tClock = null, tMove = null;
+
+    const getName = () => pname.value.trim() || "Người chơi";
+    const getMssv = () => pmssv.value.trim() || "Chưa nhập MSSV";
+const setLv = (n) => { lv = n; lvText.textContent = LV[lv].name; clearInterval(tMove); tMove = setInterval(() => playing && move(), LV[lv].ms); };
+
+    function move() {
+      target.style.left = Math.floor(Math.random() * (arena.clientWidth - target.offsetWidth)) + "px";
+      target.style.top = Math.floor(Math.random() * (arena.clientHeight - target.offsetHeight)) + "px";
+    }
+
+    function start() {
+      timeLeft = Math.max(1, parseInt(ptime.value, 10) || 30);
+      score = 0; playing = true;
+      scoreEl.textContent = 0; timeEl.textContent = timeLeft;
+      msg.style.display = "none"; target.style.display = "block";
+      startBtn.disabled = ptime.disabled = pname.disabled = pmssv.disabled = true;
+      setLv(1); move();
+      clearInterval(tClock);
+      tClock = setInterval(() => { timeEl.textContent = --timeLeft; if (timeLeft <= 0) end(); }, 1000);
+    }
+
+    function end() {
+      playing = false; clearInterval(tClock); clearInterval(tMove);
+      target.style.display = "none";
+      startBtn.disabled = ptime.disabled = pname.disabled = pmssv.disabled = false;
+      msg.innerHTML = `<div>Hết giờ! Tổng điểm: <b>${score}</b> (${LV[lv].name})</div>`;
+      msg.style.display = "flex";
+      saveTop5(getName(), getMssv(), score, lv);
+    }
+
+    function saveTop5(name, mssv, sc, level) {
+      const list = JSON.parse(localStorage.getItem(KEY) || "[]");
+      list.push({ name, mssv, score: sc, level });
+      list.sort((a, b) => b.score - a.score || b.level - a.level);
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5)));
+      renderTop5();
+    }
+
+    function renderTop5() {
+      const list = JSON.parse(localStorage.getItem(KEY) || "[]");
+      top5El.innerHTML = list.length
+        ? list.map((x, i) => `<tr><td>#${i + 1}</td><td>${x.name}</td><td>${x.mssv || "-"}</td><td>${x.score}</td><td>Level ${x.level}</td></tr>`).join("")
+        : `<tr><td colspan="5" style="text-align:center">Chưa có dữ liệu</td></tr>`;
+    }
+
+    target.onclick = () => {
+      if (!playing) return;
+      scoreEl.textContent = ++score;
+      if (lv === 1 && score > LV[1].max * 2 / 3) setLv(2);
+      else if (lv === 2 && score > LV[2].max * 2 / 3) setLv(3);
+      else { clearInterval(tMove); tMove = setInterval(() => playing && move(), LV[lv].ms); }
+      move();
+    };
+
+    bgBtn.onclick = () => { arena.style.background = COLORS[Math.floor(Math.random() * COLORS.length)]; };
+    svBtn.onclick = () => {
+      const n = prompt("Nhập tên người chơi:", getName());
+      if (n !== null && n.trim()) pname.value = n.trim();
+      const m = prompt("Nhập MSSV:", getMssv());
+      if (m !== null && m.trim()) pmssv.value = m.trim();
+      alert(`Người chơi: ${getName()} - MSSV: ${getMssv()}`);
+    };
+    startBtn.onclick = start;
+    renderTop5();
+  </script>
+</body>
+</html>
